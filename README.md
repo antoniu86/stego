@@ -3,6 +3,16 @@
 Hide encrypted data inside any file (image, video, PDF, etc.) using AES-256-GCM encryption.
 Hidden data is appended to the carrier file — the file still opens normally.
 
+## Get the code
+
+```bash
+git clone https://github.com/antoniu86/stego.git
+cd stego
+```
+
+No git? Download [the code as a ZIP](https://github.com/antoniu86/stego/archive/refs/heads/main.zip),
+unpack it, and open a terminal in the `stego-main` folder.
+
 ## Install the `stego` command (requires sudo)
 
 Copies the scripts to `/usr/local/share/stego/` and registers `stego` in `/usr/local/bin/`.
@@ -12,6 +22,16 @@ sudo bash install.sh
 ```
 
 If `stego` is already installed the script will detect it and prompt you to update — just press Enter to confirm.
+
+To update, get the new code first, then run the installer again:
+
+```bash
+git pull
+sudo bash install.sh
+stego --version
+```
+
+stego 1.x can't open files made by stego 2.0, so update every machine you use.
 
 To uninstall:
 

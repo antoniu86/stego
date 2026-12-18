@@ -157,8 +157,9 @@
                 </div>
                 <div class="glass-card rounded-xl p-6 border-indigo-400/50">
                     <h3 class="font-bold text-white mb-3"><i class="fas fa-rotate text-amber-400 mr-2"></i>Update every install</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">stego 1.x can't open files made by 2.0. Update, then check:</p>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">stego 1.x can't open files made by 2.0. In the folder you installed from, get the new code, install it, then check:</p>
                     <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-sm space-y-1">
+                        <div><span class="text-slate-400">$</span> <span class="text-white">git pull</span></div>
                         <div><span class="text-slate-400">$</span> <span class="text-white">sudo bash install.sh</span></div>
                         <div><span class="text-slate-400">$</span> <span class="text-white">stego --version</span></div>
                         <div class="text-emerald-400">stego 2.0</div>
@@ -170,6 +171,19 @@
         <!-- Installation -->
         <section id="installation" class="mb-20 scroll-mt-8">
             <h2 class="text-3xl font-bold text-white mb-8">Installation</h2>
+
+            <div class="glass-card rounded-xl p-6 mb-6">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="bg-slate-400/20 text-slate-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">First, get the code</span>
+                    <span class="text-slate-400 text-xs">for both command-line ways below</span>
+                </div>
+                <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-sm space-y-2">
+                    <div><span class="text-slate-500">$</span> <span class="text-white">git clone https://github.com/antoniu86/stego.git</span></div>
+                    <div><span class="text-slate-500">$</span> <span class="text-white">cd stego</span></div>
+                </div>
+                <p class="text-slate-400 text-xs mt-3">No git? <a href="https://github.com/antoniu86/stego/archive/refs/heads/main.zip" class="text-indigo-400 hover:text-indigo-300 underline">Download the code as a ZIP</a>, unpack it, and open a terminal in the <code class="text-indigo-400">stego-main</code> folder.</p>
+            </div>
+
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <div class="glass-card rounded-xl p-6">
