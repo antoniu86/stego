@@ -77,13 +77,27 @@
 
         <!-- Hero -->
         <section class="mb-16">
+            <a href="#whats-new" class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 mb-8 py-1.5 pl-1.5 pr-4 rounded-full border border-indigo-400/40 text-sm text-indigo-200 hover:border-indigo-400 transition">
+                <span class="bg-indigo-500 text-white font-mono-tight font-semibold text-xs px-3 py-1 rounded-full">v2.0</span>
+                <span class="hidden sm:inline">New encryption, December 2026</span>
+                <span class="text-white font-semibold">See what changed &darr;</span>
+            </a>
             <h1 class="text-6xl md:text-8xl font-bold mb-8 tracking-tighter text-white leading-none">
                 Hide. Encrypt.<br><span class="text-indigo-500">Protect.</span>
             </h1>
-            <p class="text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed font-light">
+            <p class="text-xl text-slate-400 max-w-2xl mb-8 leading-relaxed font-light">
                 A lightweight CLI tool that appends AES-256 encrypted data to any carrier file.
                 Images, videos, and PDFs remain fully functional while hiding your secrets.
             </p>
+            <div class="flex flex-wrap items-center gap-4 mb-3">
+                <a href="#installation" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/30">
+                    <i class="fas fa-download mr-2"></i>Install the CLI
+                </a>
+                <a href="https://stego.nor.co.ro" class="border border-indigo-400/60 text-indigo-100 px-6 py-3 rounded-lg font-semibold hover:border-indigo-300 hover:text-white transition">
+                    <i class="fas fa-globe mr-2"></i>Try it in the browser &rarr;
+                </a>
+            </div>
+            <p class="text-sm text-slate-400 max-w-2xl">The browser version needs no install. It runs on our server, which deletes your files minutes after you download the result.</p>
         </section>
 
         <!-- Terminal + Feature cards -->
@@ -104,11 +118,11 @@
                     </div>
                     <div class="mb-8">
                         <span class="text-indigo-400 font-bold">$ stego scan</span> hidden.jpg
-                        <div class="text-emerald-500 text-xs mt-1">&gt; Payload detected (AES-256-CBC)</div>
+                        <div class="text-emerald-500 text-xs mt-1">&gt; Payload detected (version 2, AES-256-GCM)</div>
                     </div>
                     <div>
                         <span class="text-indigo-400 font-bold">$ stego show</span> hidden.jpg <span class="text-indigo-400">-o</span> recovered/
-                        <div class="text-slate-500 text-xs mt-1">&gt; Extraction complete. SHA-256 verified.</div>
+                        <div class="text-slate-500 text-xs mt-1">&gt; Extraction complete. Every chunk verified.</div>
                     </div>
                 </div>
             </div>
@@ -116,7 +130,7 @@
             <div class="lg:col-span-2 space-y-4 flex flex-col">
                 <div class="glass-card p-6 rounded-xl flex-grow border-l-4 border-l-indigo-500">
                     <h3 class="font-bold text-white mb-2">AES-256 Security</h3>
-                    <p class="text-xs text-slate-400 leading-normal">PBKDF2-HMAC-SHA256, 100,000 iterations, random 16-byte salt per encryption.</p>
+                    <p class="text-xs text-slate-400 leading-normal">AES-256-GCM with a key from Argon2id (64 MiB, 3 passes) and a random 16-byte salt per file. Tampering with the hidden data is detected.</p>
                 </div>
                 <div class="glass-card p-6 rounded-xl flex-grow border-l-4 border-l-emerald-500">
                     <h3 class="font-bold text-white mb-2">Universal Carriers</h3>
@@ -129,10 +143,34 @@
             </div>
         </div>
 
+        <!-- What's new -->
+        <section id="whats-new" class="mb-20 scroll-mt-8">
+            <h2 class="text-3xl font-bold text-white mb-8">What's new in 2.0</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="font-bold text-white mb-3"><i class="fas fa-lock text-indigo-400 mr-2"></i>Stronger encryption</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">AES-256-GCM with a key from Argon2id (64 MiB, 3 passes). Every 64 KiB is checked, so hidden data that was changed or cut short is refused. The carrier's file name is now encrypted too.</p>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="font-bold text-white mb-3"><i class="fas fa-clock-rotate-left text-emerald-400 mr-2"></i>Your old files still open</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Anything hidden with stego 1.x opens with 2.0. To move a file to the new encryption, <code class="text-indigo-400">show</code> it, then <code class="text-indigo-400">hide</code> it again.</p>
+                </div>
+                <div class="glass-card rounded-xl p-6 border-indigo-400/50">
+                    <h3 class="font-bold text-white mb-3"><i class="fas fa-rotate text-amber-400 mr-2"></i>Update every install</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">stego 1.x can't open files made by 2.0. Update, then check:</p>
+                    <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-sm space-y-1">
+                        <div><span class="text-slate-400">$</span> <span class="text-white">sudo bash install.sh</span></div>
+                        <div><span class="text-slate-400">$</span> <span class="text-white">stego --version</span></div>
+                        <div class="text-emerald-400">stego 2.0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Installation -->
-        <section class="mb-20">
+        <section id="installation" class="mb-20 scroll-mt-8">
             <h2 class="text-3xl font-bold text-white mb-8">Installation</h2>
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <div class="glass-card rounded-xl p-6">
                     <div class="flex items-center gap-3 mb-4">
@@ -143,6 +181,7 @@
                     <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-sm">
                         <span class="text-slate-500">$</span> <span class="text-white">sudo bash install.sh</span>
                     </div>
+                    <p class="text-slate-400 text-xs mt-3 leading-relaxed">For Debian and Ubuntu. If the system's <code class="text-indigo-400">cryptography</code> is older than 44, it adds a private copy in <code class="text-indigo-400">/usr/local/share/stego/venv</code>.</p>
                     <p class="text-slate-500 text-xs mt-4">To uninstall:</p>
                     <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-xs mt-2 space-y-1">
                         <div><span class="text-slate-500">$</span> <span class="text-white">sudo rm -rf /usr/local/share/stego</span></div>
@@ -157,9 +196,19 @@
                     </div>
                     <p class="text-slate-400 text-sm mb-4">Run directly from the cloned repo — no sudo needed. Only one dependency required.</p>
                     <div class="bg-slate-900/60 rounded-lg p-4 font-mono-tight text-sm space-y-2">
-                        <div><span class="text-slate-500">$</span> <span class="text-white">pip3 install cryptography</span></div>
+                        <div><span class="text-slate-500">$</span> <span class="text-white">pip3 install "cryptography&gt;=44"</span></div>
                         <div><span class="text-slate-500">$</span> <span class="text-white">python3 cli/cli.py --help</span></div>
                     </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-sky-400/20 text-sky-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">In the browser</span>
+                        <span class="text-slate-400 text-xs">nothing to install</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Hide a message or a file at stego.nor.co.ro. Files made there open with the CLI, and the other way round.</p>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">The server holds your file and password while it works, and deletes everything minutes after you download. For the most sensitive data, use the CLI.</p>
+                    <a href="https://stego.nor.co.ro" class="self-start border border-sky-300/60 text-sky-100 px-5 py-2.5 rounded-lg font-semibold text-sm hover:border-sky-200 hover:text-white transition">Open stego.nor.co.ro &rarr;</a>
                 </div>
 
             </div>
@@ -254,10 +303,17 @@
                             <tbody class="font-mono-tight text-xs text-slate-400 divide-y divide-white/5">
                                 <tr><td class="py-2 pr-6 text-amber-400">-r</td><td class="py-2">Scan subdirectories recursively</td></tr>
                                 <tr><td class="py-2 pr-6 text-amber-400">-a</td><td class="py-2">Include hidden files (dotfiles)</td></tr>
-                                <tr><td class="py-2 pr-6 text-amber-400">-v</td><td class="py-2">Verbose output</td></tr>
+                                <tr><td class="py-2 pr-6 text-amber-400">-v</td><td class="py-2">Verbose output: format version, key settings and size. A 2.0 file's original name shows as "(encrypted)"</td></tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <!-- version -->
+                <div class="glass-card rounded-xl p-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <span class="text-sky-300 font-mono font-bold text-lg">stego --version</span>
+                    <span class="text-slate-400 text-sm">— show which version is installed</span>
+                    <div class="bg-slate-900/60 rounded-lg px-4 py-2 font-mono-tight text-sm"><span class="text-slate-400">$</span> <span class="text-white">stego --version</span> <span class="text-emerald-400 ml-3">stego 2.0</span></div>
                 </div>
 
             </div>
@@ -302,19 +358,27 @@
             <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-400">
                 <div class="glass-card rounded-xl p-5 flex gap-3">
                     <i class="fas fa-lock text-indigo-400 mt-0.5"></i>
-                    <div><span class="text-white font-semibold">Encryption: </span>AES-256-CBC with PKCS7 padding.</div>
+                    <div><span class="text-white font-semibold">Encryption: </span>AES-256-GCM in 64 KiB chunks. The carrier's file name is encrypted too.</div>
                 </div>
                 <div class="glass-card rounded-xl p-5 flex gap-3">
                     <i class="fas fa-key text-indigo-400 mt-0.5"></i>
-                    <div><span class="text-white font-semibold">Key derivation: </span>PBKDF2-HMAC-SHA256, 100,000 iterations, random 16-byte salt.</div>
+                    <div><span class="text-white font-semibold">Key derivation: </span>Argon2id, 64 MiB of memory, 3 passes, random 16-byte salt.</div>
                 </div>
                 <div class="glass-card rounded-xl p-5 flex gap-3">
                     <i class="fas fa-circle-check text-indigo-400 mt-0.5"></i>
-                    <div><span class="text-white font-semibold">Integrity: </span>SHA-256 checksum verified on every extraction.</div>
+                    <div><span class="text-white font-semibold">Integrity: </span>Every chunk carries an authentication tag, so hidden data that was changed, reordered or cut short is refused before anything is extracted.</div>
                 </div>
                 <div class="glass-card rounded-xl p-5 flex gap-3">
                     <i class="fas fa-eye text-amber-400 mt-0.5"></i>
                     <div><span class="text-white font-semibold">Detectability: </span>Hidden data <em>is</em> detectable with <code class="text-indigo-400">stego scan</code>. This tool provides encryption, not invisibility.</div>
+                </div>
+                <div class="glass-card rounded-xl p-5 flex gap-3">
+                    <i class="fas fa-clock-rotate-left text-indigo-400 mt-0.5"></i>
+                    <div><span class="text-white font-semibold">Older files: </span>Files hidden with stego 1.x (AES-256-CBC, PBKDF2) still open. To move one to the new encryption, show it and hide it again.</div>
+                </div>
+                <div class="glass-card rounded-xl p-5 flex gap-3">
+                    <i class="fas fa-atom text-indigo-400 mt-0.5"></i>
+                    <div><span class="text-white font-semibold">Quantum computers: </span>AES-256 and Argon2id are considered safe against them, as far as is known today. The exact format is in <a href="https://github.com/antoniu86/stego/blob/main/FORMAT.md" class="text-indigo-400 hover:text-indigo-300 underline">FORMAT.md</a>.</div>
                 </div>
             </div>
         </section>

@@ -65,18 +65,39 @@ echo ""
 # ── Install system dependencies ────────────────────────────────────────────────
 section "Installing dependencies"
 
+# stego 2 needs cryptography 44 or newer (for Argon2id). Debian 12 and
+# Ubuntu 24.04 ship older ones, and their pip refuses to install into the
+# system Python, so in that case stego gets a private copy in a venv.
+has_argon2() {
+    "$1" -c 'from cryptography.hazmat.primitives.kdf.argon2 import Argon2id' 2>/dev/null
+}
+
 apt-get update -qq
 
-info "Installing python3 and python3-pip..."
-apt-get install -y python3 python3-pip -qq
+info "Installing python3..."
+apt-get install -y python3 -qq
 
-# Try the distro package first; fall back to pip
-if apt-get install -y python3-cryptography -qq 2>/dev/null; then
-    info "cryptography installed via apt."
+apt-get install -y python3-cryptography -qq 2>/dev/null || true
+
+mkdir -p "${INSTALL_DIR}"
+if has_argon2 python3; then
+    # An absolute path, so the launcher cannot pick up another python3 from
+    # the user's PATH (pyenv, conda, Homebrew) that lacks cryptography 44.
+    PYTHON="$(command -v python3)"
+    rm -rf "${INSTALL_DIR:?}/venv"
+    info "cryptography is new enough; using the system Python."
 else
-    warn "apt package not available, installing cryptography via pip..."
-    pip3 install --quiet cryptography
-    info "cryptography installed via pip."
+    warn "The system's cryptography is older than 44; installing a private copy for stego..."
+    apt-get install -y python3-venv -qq
+    rm -rf "${INSTALL_DIR:?}/venv"
+    python3 -m venv "${INSTALL_DIR}/venv"
+    "${INSTALL_DIR}/venv/bin/pip" install --quiet "cryptography>=44"
+    PYTHON="${INSTALL_DIR}/venv/bin/python3"
+    if ! has_argon2 "${PYTHON}"; then
+        error "Could not install cryptography 44 or newer."
+        exit 1
+    fi
+    info "cryptography installed in ${INSTALL_DIR}/venv."
 fi
 
 # ── Copy scripts to system folder ──────────────────────────────────────────────
@@ -96,9 +117,9 @@ info "Scripts copied to ${INSTALL_DIR}"
 # ── Create launcher command ────────────────────────────────────────────────────
 section "Registering command"
 
-cat > "${BIN_DIR}/stego" << 'EOF'
+cat > "${BIN_DIR}/stego" << EOF
 #!/bin/bash
-exec python3 /usr/local/share/stego/cli.py "$@"
+exec ${PYTHON} ${INSTALL_DIR}/cli.py "\$@"
 EOF
 
 chmod 755 "${BIN_DIR}/stego"

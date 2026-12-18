@@ -3,9 +3,11 @@ Steganography Tool
 Hide encrypted data in files via the CLI.
 """
 
-__version__ = '1.0'
 __author__ = 'Stego Team'
 
-from .core import StegoCore, StegoError
+from .core import __version__  # noqa: F401
+from .core import (DamagedFile, NeedsNewerCryptography, StegoCore, StegoError,
+                   UnsupportedSettings, WrongPassword)
 
-__all__ = ['StegoCore', 'StegoError']
+__all__ = ['StegoCore', 'StegoError', 'WrongPassword', 'DamagedFile',
+           'UnsupportedSettings', 'NeedsNewerCryptography']

@@ -1,6 +1,6 @@
 # stego
 
-Hide encrypted data inside any file (image, video, PDF, etc.) using AES-256 encryption.
+Hide encrypted data inside any file (image, video, PDF, etc.) using AES-256-GCM encryption.
 Hidden data is appended to the carrier file — the file still opens normally.
 
 ## Install the `stego` command (requires sudo)
@@ -25,8 +25,8 @@ sudo rm -f /usr/local/bin/stego
 Run the CLI directly from the `cli/` folder — no sudo needed.
 
 ```bash
-# Install the only dependency
-pip3 install cryptography
+# Install the only dependency (version 44 or newer)
+pip3 install "cryptography>=44"
 
 python3 cli/cli.py --help
 ```
@@ -138,9 +138,16 @@ Uploading to social media | `stego scan file` to verify
 
 ## Security notes
 
-- Encryption: AES-256-CBC
-- Key derivation: PBKDF2-HMAC-SHA256, 100 000 iterations, random 16-byte salt
-- Integrity: SHA-256 checksum verified on extraction
+- Encryption: AES-256-GCM in 64 KiB chunks, each with its own authentication tag
+- Key derivation: Argon2id (64 MiB of memory, 3 passes, 4 lanes), random 16-byte salt per file
+- Integrity: hidden data that was changed, reordered or cut short is refused before anything is
+  extracted. The carrier's own bytes are not checked: they are just the file you chose
+- The carrier's original file name is stored encrypted
+- Files made by stego 1.x (AES-256-CBC, PBKDF2) still open. To move one to the
+  new format, `show` it and `hide` it again
+- AES-256 and Argon2id are considered safe against quantum computers, as far as
+  is known today
+- The exact format is in [FORMAT.md](FORMAT.md)
 - Hidden data **is detectable** with `stego scan` — this tool provides encryption, not invisibility
 - Never pass passwords on the command line in shared environments (use the prompt instead)
 
@@ -149,3 +156,12 @@ Uploading to social media | `stego scan file` to verify
 > **GUI — work in progress.**
 > A graphical interface is under development and will be available in a future release.
 > See the `gui/` folder.
+
+---
+
+## Running the tests
+
+```bash
+pip3 install "cryptography>=44" pytest
+python3 -m pytest -q
+```

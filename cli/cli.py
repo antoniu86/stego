@@ -9,7 +9,7 @@ import argparse
 import getpass
 from pathlib import Path
 
-from core import StegoCore, StegoError
+from core import StegoCore, StegoError, __version__
 
 
 # ANSI color codes for terminal output
@@ -120,7 +120,8 @@ def hide_command(args):
         print(f"  Original carrier size: {format_size(stats['carrier_size'])}")
         print(f"  Hidden data size: {format_size(stats['hidden_size'])}")
         print(f"  Final file size: {format_size(stats['output_size'])}")
-        print(f"  Files hidden: {stats['files_count']}\n")
+        print(f"  Files hidden: {stats['files_count']}")
+        print(f"  Encryption: AES-256-GCM, key from Argon2id (format version 2)\n")
 
         print(f"{Colors.YELLOW}Keep your password safe - you'll need it to extract the data!{Colors.RESET}\n")
 
@@ -236,7 +237,18 @@ def scan_command(args):
                 if args.verbose:
                     print(f"    Position: {result['marker_position']}")
                     print(f"    Version: {result['version']}")
-                    print(f"    Original filename: {result['original_filename']}")
+                    if result['name_encrypted']:
+                        print(f"    Original filename: (encrypted)")
+                    else:
+                        print(f"    Original filename: {result['original_filename']}")
+                    if result['kdf']:
+                        kdf = result['kdf']
+                        memory = (f"{kdf['memory_kib'] // 1024} MiB" if kdf['memory_kib'] >= 1024
+                                  else f"{kdf['memory_kib']} KiB")
+                        print(f"    Key settings: Argon2id, {memory}, "
+                              f"{kdf['passes']} passes, {kdf['lanes']} lanes")
+                    elif result['version'] == 1:
+                        print(f"    Encryption: version 1 (AES-256-CBC, PBKDF2) - consider hiding it again with stego 2")
                     print(f"    Hidden data size: {format_size(result['hidden_size'])}")
                     print(f"    File size: {format_size(result['file_size'])}")
             elif args.verbose:
@@ -273,6 +285,8 @@ Examples:
     stego scan ~/Downloads -r -v
         """
     )
+
+    parser.add_argument('--version', action='version', version=f'stego {__version__}')
 
     if not sys.stdout.isatty():
         Colors.disable()
